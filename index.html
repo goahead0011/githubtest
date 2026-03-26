@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fred | Theatre Works</title>
+    <meta name="description" content="레퍼런스 무드의 미니멀 자기소개 페이지" />
+    <style>
+      :root {
+        --bg: #ececec;
+        --text: #2b2b2b;
+        --muted: #4b4b4b;
+        --photo-dark: #050505;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: "Times New Roman", Times, "Noto Serif KR", serif;
+      }
+
+      .layout {
+        max-width: 1080px;
+        margin: 56px auto 70px;
+        padding: 0 26px;
+        display: grid;
+        grid-template-columns: 210px 1fr;
+        gap: 88px;
+      }
+
+      .sidebar {
+        padding-top: 2px;
+      }
+
+      .name {
+        margin: 0 0 34px;
+        font-size: 25px;
+        letter-spacing: 0.3px;
+        font-weight: 400;
+      }
+
+      .menu a {
+        display: block;
+        text-decoration: none;
+        color: var(--muted);
+        font-size: 25px;
+        line-height: 1.28;
+        margin-bottom: 1px;
+      }
+
+      .menu a.active {
+        font-weight: 700;
+        text-transform: uppercase;
+        color: #272727;
+        letter-spacing: 0.2px;
+      }
+
+      .content {
+        padding-top: 98px;
+      }
+
+      .tab-panel {
+        display: none;
+      }
+
+      .tab-panel.active {
+        display: block;
+      }
+
+      .works-nav {
+        display: flex;
+        align-items: center;
+        gap: 34px;
+        margin-bottom: 42px;
+        overflow-x: auto;
+        white-space: nowrap;
+        scrollbar-width: none;
+      }
+
+      .works-nav::-webkit-scrollbar {
+        display: none;
+      }
+
+      .works-nav a {
+        text-decoration: none;
+        color: #4f4f4f;
+        font-size: 26px;
+        font-style: italic;
+      }
+
+      .works-nav a.selected {
+        font-style: normal;
+        text-transform: uppercase;
+        font-weight: 700;
+        letter-spacing: 0.2px;
+      }
+
+      .photo {
+        width: min(100%, 960px);
+        aspect-ratio: 16 / 9.6;
+        background:
+          radial-gradient(circle at 18% 8%, #ffffffd1 0 6%, transparent 12%),
+          radial-gradient(circle at 62% 7%, #ffffffba 0 6%, transparent 12%),
+          linear-gradient(150deg, #0d0d0d, #020202 56%, #111 100%);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .photo::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(circle at 26% 72%, #a7a7a742 0 17%, transparent 29%),
+          radial-gradient(circle at 70% 60%, #fff2 0 14%, transparent 34%),
+          linear-gradient(to right, #0000 0%, #0008 64%, #0004 100%);
+        mix-blend-mode: screen;
+      }
+
+      .photo::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: repeating-linear-gradient(
+          180deg,
+          #ffffff07 0,
+          #ffffff07 1px,
+          #00000000 2px,
+          #00000000 4px
+        );
+        opacity: 0.4;
+      }
+
+      .panel-copy {
+        margin-top: 12px;
+        color: #555;
+        font-size: 21px;
+        line-height: 1.45;
+      }
+
+      .caption-row {
+        margin-top: 20px;
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        flex-wrap: wrap;
+        color: #505050;
+        font-size: 24px;
+      }
+
+      .pager {
+        display: inline-flex;
+        gap: 16px;
+        margin-right: 18px;
+      }
+
+      .pager a {
+        text-decoration: none;
+        color: #4f4f4f;
+      }
+
+      .contact-list {
+        margin: 18px 0 0;
+        padding-left: 20px;
+        font-size: 22px;
+        color: #4f4f4f;
+      }
+
+      .contact-list a {
+        color: #4a4a4a;
+      }
+
+      @media (max-width: 1080px) {
+        .layout {
+          gap: 52px;
+        }
+
+        .name,
+        .menu a,
+        .works-nav a,
+        .caption-row {
+          font-size: clamp(18px, 2.4vw, 25px);
+        }
+
+        .panel-copy,
+        .contact-list {
+          font-size: clamp(16px, 1.8vw, 21px);
+        }
+      }
+
+      @media (max-width: 780px) {
+        .layout {
+          grid-template-columns: 1fr;
+          gap: 18px;
+          margin-top: 30px;
+        }
+
+        .sidebar {
+          display: grid;
+          gap: 10px;
+        }
+
+        .name {
+          margin-bottom: 6px;
+        }
+
+        .menu {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 10px 14px;
+        }
+
+        .menu a {
+          margin: 0;
+        }
+
+        .content {
+          padding-top: 10px;
+        }
+
+        .works-nav {
+          margin-bottom: 16px;
+          gap: 18px;
+        }
+
+        .caption-row {
+          gap: 10px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="layout">
+      <aside class="sidebar">
+        <h1 class="name">fred ogden</h1>
+        <nav class="menu" aria-label="Main menu">
+          <a href="#film" data-tab="film">film</a>
+          <a href="#photography" data-tab="photography">photography</a>
+          <a class="active" href="#theatre" data-tab="theatre">theatre</a>
+          <a href="#other" data-tab="other">other</a>
+          <a href="#biography" data-tab="biography">biography</a>
+          <a href="#contact" data-tab="contact">contact</a>
+        </nav>
+      </aside>
+
+      <section class="content" aria-label="Selected work">
+        <div class="tab-panel" data-panel="film">
+          <nav class="works-nav" aria-label="Film works">
+            <a class="selected" href="#">Dogtooth</a>
+            <a href="#">The Lobster</a>
+            <a href="#">The Favourite</a>
+            <a href="#">Poor Things</a>
+          </nav>
+          <div class="photo" role="img" aria-label="흑백 톤 영화 스틸 이미지 영역"></div>
+          <p class="panel-copy">장면의 침묵과 리듬을 중심으로 이미지를 설계하고, 간결한 화면에 이야기를 압축합니다.</p>
+        </div>
+
+        <div class="tab-panel" data-panel="photography">
+          <nav class="works-nav" aria-label="Photography works">
+            <a class="selected" href="#">Portrait</a>
+            <a href="#">Street</a>
+            <a href="#">Objects</a>
+            <a href="#">Process</a>
+          </nav>
+          <div class="photo" role="img" aria-label="흑백 톤 사진 작업 이미지 영역"></div>
+          <p class="panel-copy">빛이 사라지기 직전의 온도와 인물의 표정을 기록하는 사진을 주로 작업합니다.</p>
+        </div>
+
+        <div class="tab-panel active" data-panel="theatre">
+          <nav class="works-nav" aria-label="Theatre works">
+            <a href="#">Platonov</a>
+            <a href="#">Natura morta in un fosso</a>
+            <a href="#">Blaubart</a>
+            <a class="selected" href="#">D.A.D.</a>
+          </nav>
+
+          <div class="photo" role="img" aria-label="흑백 톤 공연 스틸 이미지 영역"></div>
+
+          <div class="caption-row">
+            <span class="pager">
+              <a href="#">previous</a>
+              <a href="#">next</a>
+            </span>
+            <span>2003 . Amore Theatre . Written by Dimitris Dimitriadis</span>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="other">
+          <nav class="works-nav" aria-label="Other works">
+            <a class="selected" href="#">Installations</a>
+            <a href="#">Video Notes</a>
+            <a href="#">Writings</a>
+          </nav>
+          <div class="photo" role="img" aria-label="기타 작업 이미지 영역"></div>
+          <p class="panel-copy">공간 설치, 드로잉, 짧은 비디오 노트를 통해 공연 바깥의 아이디어를 확장합니다.</p>
+        </div>
+
+        <div class="tab-panel" data-panel="biography">
+          <nav class="works-nav" aria-label="Biography">
+            <a class="selected" href="#">Biography</a>
+          </nav>
+          <div class="photo" role="img" aria-label="작가 소개 이미지 영역"></div>
+          <p class="panel-copy">
+            Fred Ogden은 무대와 카메라를 오가며 정적인 프레임 안에서 강한 감정을 전달하는 작업을 이어가고 있습니다.
+          </p>
+        </div>
+
+        <div class="tab-panel" data-panel="contact">
+          <nav class="works-nav" aria-label="Contact">
+            <a class="selected" href="#">Contact</a>
+          </nav>
+          <div class="photo" role="img" aria-label="연락처 섹션 이미지 영역"></div>
+          <ul class="contact-list">
+            <li>Email: <a href="mailto:you@example.com">you@example.com</a></li>
+            <li>GitHub: <a href="https://github.com/your-id" target="_blank" rel="noreferrer">github.com/your-id</a></li>
+            <li>Instagram: <a href="#">@your-handle</a></li>
+          </ul>
+        </div>
+      </section>
+    </main>
+    <script>
+      const menuLinks = document.querySelectorAll(".menu a[data-tab]");
+      const panels = document.querySelectorAll(".tab-panel");
+
+      function activateTab(tabId) {
+        menuLinks.forEach((link) => {
+          link.classList.toggle("active", link.dataset.tab === tabId);
+        });
+
+        panels.forEach((panel) => {
+          panel.classList.toggle("active", panel.dataset.panel === tabId);
+        });
+      }
+
+      menuLinks.forEach((link) => {
+        link.addEventListener("click", (event) => {
+          event.preventDefault();
+          const tabId = link.dataset.tab;
+          if (!tabId) {
+            return;
+          }
+          activateTab(tabId);
+          window.history.replaceState(null, "", `#${tabId}`);
+        });
+      });
+
+      const initialTab = window.location.hash.replace("#", "");
+      const validInitial = Array.from(menuLinks).some((link) => link.dataset.tab === initialTab);
+      if (validInitial) {
+        activateTab(initialTab);
+      }
+    </script>
+  </body>
+</html>
